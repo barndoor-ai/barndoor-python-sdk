@@ -27,7 +27,7 @@ class DirectoryCredentialModes(BaseModel):
     """
     The OAuth credential modes a new server from this directory can use, for the calling organization.
     """ # noqa: E501
-    automatic: StrictStr = Field(description="The mode server create selects with `credential_mode: auto`: `cimd` when the provider accepts Barndoor's client ID metadata document, else `dcr` when it has a registration endpoint, else `manual`. Depends on the organization's rollout of the metadata document, so it can differ between organizations for the same directory.")
+    automatic: StrictStr = Field(description="The mode server create selects with `credential_mode: auto`: `cimd` when the provider accepts Barndoor's client ID metadata document, else `dcr` when it has a registration endpoint, else `manual`.")
     managed: StrictBool = Field(description="Barndoor's managed OAuth client can be requested with `credential_mode: managed`.")
     default: StrictStr = Field(description="The mode to preselect when creating a server: `managed` when it is available and `automatic` would otherwise leave the administrator to enter a client ID, else `automatic`.")
     __properties: ClassVar[List[str]] = ["automatic", "managed", "default"]
