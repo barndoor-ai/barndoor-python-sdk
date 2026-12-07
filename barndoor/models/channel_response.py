@@ -29,7 +29,7 @@ from pydantic_core import to_jsonable_python
 
 class ChannelResponse(BaseModel):
     """
-    A channel and its subscriptions. Secrets (webhook signing secret, slack bot token) live in OpenBao and are never surfaced here except as a one-time reveal via ``signing_secret``, populated only on the response to the request that just generated it (webhook create or regenerate); slack channels expose only the non-secret ``label`` + ``slack_channel_id``.
+    A channel and its subscriptions. Secrets (webhook signing secret, slack bot token) live in the secret store and are never surfaced here except as a one-time reveal via ``signing_secret``, populated only on the response to the request that just generated it (webhook create or regenerate); slack channels expose only the non-secret ``label`` + ``slack_channel_id``.
     """ # noqa: E501
     id: UUID = Field(description="Server-assigned channel id. Stable across updates; pass it as `id` to edit by id.")
     type: ChannelType = Field(description="The kind of destination. See `ChannelType`.")

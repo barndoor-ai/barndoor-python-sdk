@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class Connection(BaseModel):
     """
-    Every column of `llm_gw.connections`, plus one derived field.  Serialized straight to the admin API — there is no separate response type, which is safe because no column here holds key material. `secret_path` is a pointer into OpenBao; `key_last4` is four characters of a tail (BCP-3821).
+    Every column of `llm_gw.connections`, plus one derived field.  Serialized straight to the admin API — there is no separate response type, which is safe because no column here holds key material. `secret_path` is a pointer into the secret store; `key_last4` is four characters of a tail (BCP-3821).
     """ # noqa: E501
     created_by_email: Optional[StrictStr] = None
     created_by_name: Optional[StrictStr] = None
