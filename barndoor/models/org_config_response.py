@@ -27,7 +27,7 @@ class OrgConfigResponse(BaseModel):
     """
     OrgConfigResponse
     """ # noqa: E501
-    catalog_unlisted_table_action: Optional[StrictStr] = Field(default=None, description="Org default for tables no catalog-aware SQL rule covers. Absent when never set, which means `allow`.")
+    catalog_unlisted_table_action: Optional[StrictStr] = Field(default=None, description="Org default for tables no catalog-aware SQL rule covers. Absent when never set, which means `block`.")
     created_at: StrictStr
     enabled: StrictBool
     global_dry_run: StrictBool

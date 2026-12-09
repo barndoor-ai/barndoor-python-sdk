@@ -27,7 +27,7 @@ class UpdateOrgConfigRequest(BaseModel):
     """
     UpdateOrgConfigRequest
     """ # noqa: E501
-    catalog_unlisted_table_action: Optional[StrictStr] = Field(default=None, description="Org default for tables no catalog-aware SQL rule covers: `allow`, `block` or `observe`. Omit (or send `null`) to keep the stored value; once set it cannot be cleared, so set `allow` to undo it. Ignored unless the catalog SQL controls feature is enabled for the organization.")
+    catalog_unlisted_table_action: Optional[StrictStr] = Field(default=None, description="Org default for tables no catalog-aware SQL rule covers: `allow`, `block` or `observe`. Omit (or send `null`) to keep the stored value; once set it cannot be cleared, so set `block` to return to the default. Ignored unless the catalog SQL controls feature is enabled for the organization.")
     enabled: Optional[StrictBool] = None
     global_dry_run: Optional[StrictBool] = None
     __properties: ClassVar[List[str]] = ["catalog_unlisted_table_action", "enabled", "global_dry_run"]
