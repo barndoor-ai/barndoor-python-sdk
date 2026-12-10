@@ -30,7 +30,7 @@ class UpdatePricingRequest(BaseModel):
     """
     UpdatePricingRequest
     """ # noqa: E501
-    cache_read_cost_per_million_tokens: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Update prompt-cache rates. Same NULL semantics as `CreatePricingRequest`: omitted = leave existing value alone; JSON `null` = explicitly clear the override.")
+    cache_read_cost_per_million_tokens: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Update prompt-cache rates. Omitted = leave the existing value alone; JSON `null` = store no rate, so those tokens bill at the input rate (see `CreatePricingRequest`).")
     cache_write_cost_per_million_tokens: Optional[Union[StrictFloat, StrictInt]] = None
     change_reason: Optional[StrictStr] = None
     effective_from: Optional[datetime] = Field(default=None, description="Reschedule the activation date. Past values are rejected by the db layer's `update_scheduled` guard, but a future timestamp is fine and a near-`now()` timestamp effectively \"activates now\".")
