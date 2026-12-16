@@ -27,7 +27,7 @@ class DlpMcpPolicyRevisionComparison(BaseModel):
     """
     DlpMcpPolicyRevisionComparison
     """ # noqa: E501
-    categories: List[StrictStr] = Field(description="Every category changed by a revision after `from_version` up to `to_version`, each `NAME`, `STATUS`, `SERVERS`, `RULES`, `ACTIONS`, `SCOPE`, `PROFILES` or `DRY_RUN` (see the revision's `categories`).")
+    categories: List[StrictStr] = Field(description="Every category changed by a revision after `from_version` up to `to_version`, each `AGENTS`, `MCP_SERVER`, `GROUP_ROLE`, `POLICY_RULES`, `METADATA`, `ACTIONS`, `PROFILES` or `DRY_RUN` (see the revision's `categories`).")
     changes: Optional[List[Dict[str, Any]]] = Field(default=None, description="The difference between the two versions; `null` when a snapshot could not be read.")
     from_revision_id: StrictStr = Field(description="Id of the revision at `from_version`.")
     from_version: StrictInt = Field(description="The older version compared.")

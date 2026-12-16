@@ -8326,7 +8326,7 @@ class DlpApi:
         id: Annotated[Optional[StrictStr], Field(description="Policy id, a UUID")],
         limit: Annotated[Optional[StrictInt], Field(description="Page size: 20 by default, at most 100 (a larger value is capped). Not a number, or below 1, is a 422.")] = None,
         cursor: Annotated[Optional[StrictInt], Field(description="A revision version: return only versions below it. Pass the previous page's `next_cursor`.")] = None,
-        categories: Annotated[Optional[StrictStr], Field(description="Comma-separated: only revisions that changed one of these categories, each `NAME`, `STATUS`, `SERVERS`, `RULES`, `ACTIONS`, `SCOPE`, `PROFILES` or `DRY_RUN`.")] = None,
+        categories: Annotated[Optional[StrictStr], Field(description="Comma-separated: only revisions that changed one of these categories, each `AGENTS`, `MCP_SERVER`, `GROUP_ROLE`, `POLICY_RULES`, `METADATA`, `ACTIONS`, `PROFILES` or `DRY_RUN`. Any other code is a 422 `invalid_query`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8350,7 +8350,7 @@ class DlpApi:
         :type limit: int
         :param cursor: A revision version: return only versions below it. Pass the previous page's `next_cursor`.
         :type cursor: int
-        :param categories: Comma-separated: only revisions that changed one of these categories, each `NAME`, `STATUS`, `SERVERS`, `RULES`, `ACTIONS`, `SCOPE`, `PROFILES` or `DRY_RUN`.
+        :param categories: Comma-separated: only revisions that changed one of these categories, each `AGENTS`, `MCP_SERVER`, `GROUP_ROLE`, `POLICY_RULES`, `METADATA`, `ACTIONS`, `PROFILES` or `DRY_RUN`. Any other code is a 422 `invalid_query`.
         :type categories: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -8410,7 +8410,7 @@ class DlpApi:
         id: Annotated[Optional[StrictStr], Field(description="Policy id, a UUID")],
         limit: Annotated[Optional[StrictInt], Field(description="Page size: 20 by default, at most 100 (a larger value is capped). Not a number, or below 1, is a 422.")] = None,
         cursor: Annotated[Optional[StrictInt], Field(description="A revision version: return only versions below it. Pass the previous page's `next_cursor`.")] = None,
-        categories: Annotated[Optional[StrictStr], Field(description="Comma-separated: only revisions that changed one of these categories, each `NAME`, `STATUS`, `SERVERS`, `RULES`, `ACTIONS`, `SCOPE`, `PROFILES` or `DRY_RUN`.")] = None,
+        categories: Annotated[Optional[StrictStr], Field(description="Comma-separated: only revisions that changed one of these categories, each `AGENTS`, `MCP_SERVER`, `GROUP_ROLE`, `POLICY_RULES`, `METADATA`, `ACTIONS`, `PROFILES` or `DRY_RUN`. Any other code is a 422 `invalid_query`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8434,7 +8434,7 @@ class DlpApi:
         :type limit: int
         :param cursor: A revision version: return only versions below it. Pass the previous page's `next_cursor`.
         :type cursor: int
-        :param categories: Comma-separated: only revisions that changed one of these categories, each `NAME`, `STATUS`, `SERVERS`, `RULES`, `ACTIONS`, `SCOPE`, `PROFILES` or `DRY_RUN`.
+        :param categories: Comma-separated: only revisions that changed one of these categories, each `AGENTS`, `MCP_SERVER`, `GROUP_ROLE`, `POLICY_RULES`, `METADATA`, `ACTIONS`, `PROFILES` or `DRY_RUN`. Any other code is a 422 `invalid_query`.
         :type categories: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -8494,7 +8494,7 @@ class DlpApi:
         id: Annotated[Optional[StrictStr], Field(description="Policy id, a UUID")],
         limit: Annotated[Optional[StrictInt], Field(description="Page size: 20 by default, at most 100 (a larger value is capped). Not a number, or below 1, is a 422.")] = None,
         cursor: Annotated[Optional[StrictInt], Field(description="A revision version: return only versions below it. Pass the previous page's `next_cursor`.")] = None,
-        categories: Annotated[Optional[StrictStr], Field(description="Comma-separated: only revisions that changed one of these categories, each `NAME`, `STATUS`, `SERVERS`, `RULES`, `ACTIONS`, `SCOPE`, `PROFILES` or `DRY_RUN`.")] = None,
+        categories: Annotated[Optional[StrictStr], Field(description="Comma-separated: only revisions that changed one of these categories, each `AGENTS`, `MCP_SERVER`, `GROUP_ROLE`, `POLICY_RULES`, `METADATA`, `ACTIONS`, `PROFILES` or `DRY_RUN`. Any other code is a 422 `invalid_query`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8518,7 +8518,7 @@ class DlpApi:
         :type limit: int
         :param cursor: A revision version: return only versions below it. Pass the previous page's `next_cursor`.
         :type cursor: int
-        :param categories: Comma-separated: only revisions that changed one of these categories, each `NAME`, `STATUS`, `SERVERS`, `RULES`, `ACTIONS`, `SCOPE`, `PROFILES` or `DRY_RUN`.
+        :param categories: Comma-separated: only revisions that changed one of these categories, each `AGENTS`, `MCP_SERVER`, `GROUP_ROLE`, `POLICY_RULES`, `METADATA`, `ACTIONS`, `PROFILES` or `DRY_RUN`. Any other code is a 422 `invalid_query`.
         :type categories: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
