@@ -4745,7 +4745,7 @@ class IdentityApi:
     ) -> IdpRoleMappingResponse:
         """Update Idp Config
 
-        Update the IdP role mapping configuration for the organization.  Requires an IdP to already be configured for the organization — raises 404 otherwise, matching the legacy Keycloak-mapper-backed behavior (strict backward compatibility). Upserts (or, when ``admin_group`` is empty, deletes) the org's ``admin``-role ``group_role_mapping`` row(s) (BCP-3486) and enqueues org-wide re-evaluation. This no longer creates/updates a Keycloak IdP mapper — but does best-effort delete a lingering legacy ``barndoor-role-admin`` mapper if one is still present, so a stale FORCE-sync mapper can't keep granting admin at SSO after this call changes the authoritative DB row (see ``GroupRoleMappingService.update_legacy_idp_config``).  Requires admin or superadmin role.
+        Update the IdP role mapping configuration for the organization.  Requires an IdP to already be configured for the organization — raises 404 otherwise, matching the legacy Keycloak-mapper-backed behavior (strict backward compatibility). Upserts (or, when ``admin_group`` is empty, deletes) the org's ``admin``-role ``group_role_mapping`` row(s) (BCP-3486) and enqueues org-wide re-evaluation. This no longer creates/updates a Keycloak IdP mapper — but does best-effort delete a lingering legacy ``barndoor-role-admin`` mapper if one is still present, so a stale FORCE-sync mapper can't keep granting admin at SSO after this call changes the authoritative DB row (see ``GroupRoleMappingService.update_legacy_idp_config``).  Requires the ``update`` action on the ``idp`` resource.
 
         :param idp_role_mapping_config: (required)
         :type idp_role_mapping_config: IdpRoleMappingConfig
@@ -4813,7 +4813,7 @@ class IdentityApi:
     ) -> ApiResponse[IdpRoleMappingResponse]:
         """Update Idp Config
 
-        Update the IdP role mapping configuration for the organization.  Requires an IdP to already be configured for the organization — raises 404 otherwise, matching the legacy Keycloak-mapper-backed behavior (strict backward compatibility). Upserts (or, when ``admin_group`` is empty, deletes) the org's ``admin``-role ``group_role_mapping`` row(s) (BCP-3486) and enqueues org-wide re-evaluation. This no longer creates/updates a Keycloak IdP mapper — but does best-effort delete a lingering legacy ``barndoor-role-admin`` mapper if one is still present, so a stale FORCE-sync mapper can't keep granting admin at SSO after this call changes the authoritative DB row (see ``GroupRoleMappingService.update_legacy_idp_config``).  Requires admin or superadmin role.
+        Update the IdP role mapping configuration for the organization.  Requires an IdP to already be configured for the organization — raises 404 otherwise, matching the legacy Keycloak-mapper-backed behavior (strict backward compatibility). Upserts (or, when ``admin_group`` is empty, deletes) the org's ``admin``-role ``group_role_mapping`` row(s) (BCP-3486) and enqueues org-wide re-evaluation. This no longer creates/updates a Keycloak IdP mapper — but does best-effort delete a lingering legacy ``barndoor-role-admin`` mapper if one is still present, so a stale FORCE-sync mapper can't keep granting admin at SSO after this call changes the authoritative DB row (see ``GroupRoleMappingService.update_legacy_idp_config``).  Requires the ``update`` action on the ``idp`` resource.
 
         :param idp_role_mapping_config: (required)
         :type idp_role_mapping_config: IdpRoleMappingConfig
@@ -4881,7 +4881,7 @@ class IdentityApi:
     ) -> RESTResponseType:
         """Update Idp Config
 
-        Update the IdP role mapping configuration for the organization.  Requires an IdP to already be configured for the organization — raises 404 otherwise, matching the legacy Keycloak-mapper-backed behavior (strict backward compatibility). Upserts (or, when ``admin_group`` is empty, deletes) the org's ``admin``-role ``group_role_mapping`` row(s) (BCP-3486) and enqueues org-wide re-evaluation. This no longer creates/updates a Keycloak IdP mapper — but does best-effort delete a lingering legacy ``barndoor-role-admin`` mapper if one is still present, so a stale FORCE-sync mapper can't keep granting admin at SSO after this call changes the authoritative DB row (see ``GroupRoleMappingService.update_legacy_idp_config``).  Requires admin or superadmin role.
+        Update the IdP role mapping configuration for the organization.  Requires an IdP to already be configured for the organization — raises 404 otherwise, matching the legacy Keycloak-mapper-backed behavior (strict backward compatibility). Upserts (or, when ``admin_group`` is empty, deletes) the org's ``admin``-role ``group_role_mapping`` row(s) (BCP-3486) and enqueues org-wide re-evaluation. This no longer creates/updates a Keycloak IdP mapper — but does best-effort delete a lingering legacy ``barndoor-role-admin`` mapper if one is still present, so a stale FORCE-sync mapper can't keep granting admin at SSO after this call changes the authoritative DB row (see ``GroupRoleMappingService.update_legacy_idp_config``).  Requires the ``update`` action on the ``idp`` resource.
 
         :param idp_role_mapping_config: (required)
         :type idp_role_mapping_config: IdpRoleMappingConfig
