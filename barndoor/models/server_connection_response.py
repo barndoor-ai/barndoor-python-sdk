@@ -42,7 +42,7 @@ class ServerConnectionResponse(BaseModel):
     connected_by_user_id: Optional[StrictStr] = None
     account_email: Optional[StrictStr] = None
     error_reason: Optional[ConnectionErrorReason] = None
-    error_detail: Optional[StrictStr] = Field(default=None, description="A finer cause of the connection error, within its reason, or null when there is none. It is a plain string so that values can be added without breaking clients: treat a value you do not recognize as null and fall back to the reason. `replaced_by_newer_sign_in` (reason `reauthorization_required`): another connection signed in with the same provider account, and the provider kept only the newer sign-in.")
+    error_detail: Optional[StrictStr] = Field(default=None, description="A finer cause of the connection error, within its reason, or null when there is none. It is a plain string so that values can be added without breaking clients: treat a value you do not recognize as null and fall back to the reason. `replaced_by_newer_sign_in` (reason `reauthorization_required`): another connection signed in with the same provider account, and the provider kept only the newer sign-in. `sign_in_server_changed` (reason `reauthorization_required`): an administrator moved the server to a different sign-in server, which needs its own sign-in.")
     __properties: ClassVar[List[str]] = ["id", "mcp_server_id", "user_id", "application_id", "status", "error_message", "created_at", "connected_at", "last_accessed_at", "connected_by_user_id", "account_email", "error_reason", "error_detail"]
 
     model_config = ConfigDict(

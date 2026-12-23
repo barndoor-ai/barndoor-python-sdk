@@ -66,7 +66,7 @@ class ServerResponse(BaseModel):
     mcp_server_service_connection: Optional[ServerConnectionResponse]
     connection_status: Optional[ServerConnectionStatus]
     connection_error_reason: Optional[ConnectionErrorReason]
-    connection_error_detail: Optional[StrictStr] = Field(description="A finer cause of the connection error, within its reason, or null when there is none. It is a plain string so that values can be added without breaking clients: treat a value you do not recognize as null and fall back to the reason. `replaced_by_newer_sign_in` (reason `reauthorization_required`): another connection signed in with the same provider account, and the provider kept only the newer sign-in.")
+    connection_error_detail: Optional[StrictStr] = Field(description="A finer cause of the connection error, within its reason, or null when there is none. It is a plain string so that values can be added without breaking clients: treat a value you do not recognize as null and fall back to the reason. `replaced_by_newer_sign_in` (reason `reauthorization_required`): another connection signed in with the same provider account, and the provider kept only the newer sign-in. `sign_in_server_changed` (reason `reauthorization_required`): an administrator moved the server to a different sign-in server, which needs its own sign-in.")
     connection_health: Optional[ConnectionHealth]
     connected_account_email: Optional[StrictStr]
     url: Optional[StrictStr]
