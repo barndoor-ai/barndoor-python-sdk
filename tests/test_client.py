@@ -10,10 +10,9 @@ from barndoor.lib.client import _uuid_coercing
 
 
 async def test_a_uuid_argument_becomes_a_string():
-    """The spec types 68 response properties as format: uuid but 11 path
-    parameters as plain string, so `get_policy(list_policies()[0].id)` — the
-    chain any user writes — raised ValidationError on the UUID it was just
-    handed.
+    """The spec types 68 response properties as format: uuid but some path
+    parameters as plain string, so passing a listed server's `id` straight to
+    `get_mcp_server_connection` raises ValidationError on the UUID just handed out.
     """
     seen = {}
 

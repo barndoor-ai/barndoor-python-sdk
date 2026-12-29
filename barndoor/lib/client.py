@@ -84,25 +84,25 @@ class BarndoorClient:
 def _coerce_uuid_arguments(api: Any) -> None:
     """Let a caller pass back the UUIDs this SDK hands them.
 
-    The spec types 68 response properties as `format: uuid` but 11 path
-    parameters as plain `string`, so `list_policies()` returns `id` as a
-    `UUID` and `get_policy()` then rejects it:
+    The spec types 68 response properties as `format: uuid` but some path
+    parameters (registry's `server_id`, for one) as plain `string`, so a list
+    call returns `id` as a `UUID` and the matching detail call then rejects it:
 
         Input should be a valid string [input_type=UUID]
 
     The natural chaining — take an id from a list, fetch the detail — fails,
-    and only on the endpoints that happen to be typed inconsistently. The other
-    path parameters ARE declared `format: uuid`, so they generate a `UUID`
-    annotation and work.
+    and only on the endpoints that happen to be typed inconsistently. Path
+    parameters declared `format: uuid`, the policy ids among them, generate a
+    `UUID` annotation and work.
 
     Coercing UUID to str is safe for both shapes: a `StrictStr` parameter
     requires it, and a `UUID` parameter accepts a well-formed string because
     pydantic parses it. Nothing else is touched — this converts one type, not
     "whatever looks close".
 
-    The real fix is `format: uuid` on those 11 parameters, which means changing
-    the FastAPI annotations in registry-service and policy-service. That alters
-    what those endpoints reject and is not the SDK's call to make; see
+    The real fix is `format: uuid` on the remaining parameters, which means
+    changing the FastAPI annotations in the owning service. That alters what
+    those endpoints reject and is not the SDK's call to make; see
     sdk/README.md.
     """
     for name in dir(api):
